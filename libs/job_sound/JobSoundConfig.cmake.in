@@ -1,0 +1,34 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(Threads)
+find_dependency(PkgConfig)
+
+if(NOT TARGET Job::Core)
+    find_dependency(JobCore CONFIG)
+endif()
+
+if(NOT TARGET Job::Threads)
+    find_dependency(JobThreads CONFIG)
+endif()
+
+# [audio backends]
+pkg_check_modules(LibAlsa        REQUIRED IMPORTED_TARGET alsa)
+pkg_check_modules(LibSPA         REQUIRED IMPORTED_TARGET libspa-0.2)
+pkg_check_modules(LibPipewire    REQUIRED IMPORTED_TARGET libpipewire-0.3)
+pkg_check_modules(LibWirePlumber REQUIRED IMPORTED_TARGET wireplumber-0.5)
+
+# [audio codecs]
+pkg_check_modules(LibOpus        REQUIRED IMPORTED_TARGET opus)
+pkg_check_modules(LibFLAC        REQUIRED IMPORTED_TARGET flac)
+pkg_check_modules(LibOgg         REQUIRED IMPORTED_TARGET ogg)
+pkg_check_modules(LibVorbis      REQUIRED IMPORTED_TARGET vorbis vorbisenc vorbisfile)
+
+if(@JOBSOUND_HAS_WAVPACK@)
+    pkg_check_modules(LibWavPack REQUIRED IMPORTED_TARGET wavpack)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/JobSoundTargets.cmake")
+
+check_required_components(JobSound)

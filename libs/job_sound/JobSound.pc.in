@@ -1,0 +1,12 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@/job_sound
+
+Name: JobSound
+Description: Sound library for JOB (Joseph's Odd Builder)
+Version: @PROJECT_VERSION@
+Requires.private: JobCore JobThreads alsa libspa-0.2 libpipewire-0.3 wireplumber-0.5 opus flac ogg vorbis vorbisenc vorbisfile @JOBSOUND_PC_WAVPACK@
+Libs: -L${libdir} -lJobSound
+Libs.private: -latomic -pthread
+Cflags: -I${includedir} -I${includedir}/backends/alsa -I${includedir}/backends/pipewire -I${includedir}/dsp -I${includedir}/codecs -I${includedir}/codecs/pcm -I${includedir}/codecs/opus -I${includedir}/codecs/flac @JOBSOUND_PC_CFLAGS@
